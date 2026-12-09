@@ -48,7 +48,8 @@ store behind `save-url` (`/design/server/`) is not part of the image.
 
 ## What the Makefile does
 
-The Makefile uses `podman`; for Docker run e.g. `make test CONTAINER_ENGINE=docker`.
+The Makefile uses `podman` if it is installed, otherwise `docker`; to choose,
+run e.g. `make test CONTAINER_ENGINE=docker`.
 
 | Command | What it does |
 |---|---|

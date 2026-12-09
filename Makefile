@@ -1,5 +1,5 @@
 IMAGE_NAME = test
-CONTAINER_ENGINE = podman
+CONTAINER_ENGINE ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CPEE_HOST = localhost
 CPEE_PORT = 8080
 

@@ -24,10 +24,10 @@ openssh-server \
 gettext-base \
 && rm -rf /var/lib/apt/lists/* \
 && rm -f /etc/ssh/ssh_host_*
-RUN gem install cpee
-RUN gem install cpee-logging-xes-yaml
-RUN gem install cpee-instantiation
-RUN gem install cpee-eval-ruby
+RUN gem install cpee \
+  cpee-logging-xes-yaml \
+  cpee-instantiation \
+  cpee-eval-ruby
 WORKDIR /srv/cpee
 RUN cpee new flow
 RUN cpee-instantiation new instantiation
