@@ -1,6 +1,8 @@
-FROM ubuntu:20.04
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND noninteractive
+# public host and port the container is reached at (both inside and outside)
+ENV CPEE_HOST=localhost CPEE_PORT=8080
 
 RUN apt-get update && apt-get install -y \
 ruby \
@@ -8,29 +10,39 @@ build-essential \
 ruby-dev \
 libxml2-dev \
 libxslt-dev \
-libz-dev \
+zlib1g-dev \
 libssl-dev \
 librasqal-dev \
 libraptor2-dev \
 libicu-dev \
+shared-mime-info \
 redis \
 vim \
 curl \
 nginx \
-&& rm -rf /var/lib/apt/lists/*
+openssh-server \
+gettext-base \
+&& rm -rf /var/lib/apt/lists/* \
+&& rm -f /etc/ssh/ssh_host_*
 RUN gem install cpee
 RUN gem install cpee-logging-xes-yaml
 RUN gem install cpee-instantiation
-RUN cd /run;cpee new flow
-RUN cd /run;cpee-instantiation start
-RUN cd /run;cpee-logging-xes-yaml new log
-RUN cd /run;cpee cpui cpee-ui
-RUN cd /var/www;ln -s /run/log/logs
-RUN cd /var/www;ln -s /run/cpee-ui flow
-RUN cd /var/www;ln -s /run/cpee-ui/js_libs js_libs
-RUN cd /var/www;curl https://raw.githubusercontent.com/etm/cpee-docker/main/index.html > index.html
-RUN cd /var/www/flow;curl https://raw.githubusercontent.com/etm/cpee-docker/main/config.json > config.json
-RUN cd /etc/nginx/sites-available/;curl https://raw.githubusercontent.com/etm/cpee-docker/main/nginx/localhost.conf > default
-# RUN service nginx start
+RUN gem install cpee-eval-ruby
+WORKDIR /srv/cpee
+RUN cpee new flow
+RUN cpee-instantiation new instantiation
+RUN cpee-logging-xes-yaml new log
+RUN cpee-eval-ruby new eval-ruby
+RUN cpee cpui cpee-ui
+RUN cd /var/www;ln -s /srv/cpee/log/logs
+RUN cd /var/www;ln -s /srv/cpee/cpee-ui flow
+RUN cd /var/www;ln -s /srv/cpee/cpee-ui/js_libs js_libs
+COPY index.html /var/www/index.html
+# templates, filled with CPEE_HOST and CPEE_PORT by the entrypoint
+COPY config.json /srv/cpee/templates/config.json
+COPY nginx/localhost.conf /srv/cpee/templates/nginx.conf
+COPY entrypoint.sh /entrypoint.sh
 
-CMD ["/bin/bash"]
+EXPOSE 8080 22
+
+ENTRYPOINT ["/entrypoint.sh"]

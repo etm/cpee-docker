@@ -1,5 +1,7 @@
 IMAGE_NAME = test
 CONTAINER_ENGINE = podman
+CPEE_HOST = localhost
+CPEE_PORT = 8080
 
 force-build:
 	@${CONTAINER_ENGINE} build -t $(IMAGE_NAME) --no-cache .
@@ -9,4 +11,4 @@ build:
 
 .PHONY: test
 test:
-	@${CONTAINER_ENGINE} run --rm -it -p 8080:80 $(IMAGE_NAME)
+	@${CONTAINER_ENGINE} run --rm -it -p $(CPEE_PORT):$(CPEE_PORT) -p 2222:22 -e CPEE_HOST=$(CPEE_HOST) -e CPEE_PORT=$(CPEE_PORT) -e SSH_PUBLIC_KEY="$$(cat ~/.ssh/id_*.pub 2>/dev/null | head -1)" $(IMAGE_NAME)

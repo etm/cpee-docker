@@ -1,7 +1,7 @@
 {
-  "log-url": "http://localhost:8080/logs/",
+  "log-url": "http://${CPEE_HOST}:${CPEE_PORT}/logs/",
   "templates-url": "https://cpee.org/design/server/Templates.dir/?stage=development",
   "res-url": "https://cpee.org/flow/resources/",
-  "base-url": "http://localhost:8080/flow/engine/",
-  "save-url": "http://localhost:8080/design/server/"
+  "base-url": "http://${CPEE_HOST}:${CPEE_PORT}/flow/engine/",
+  "save-url": "http://${CPEE_HOST}:${CPEE_PORT}/design/server/"
 }
