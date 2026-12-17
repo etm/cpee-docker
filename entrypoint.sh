@@ -18,6 +18,14 @@ envsubst "$vars" < /srv/cpee/templates/config.json > /var/www/flow/config.json
 envsubst "$vars" < /srv/cpee/templates/nginx.conf > /etc/nginx/sites-available/default
 sed -i '/^:url:/d' /srv/cpee/flow/cpee.conf
 echo ":url: http://$CPEE_HOST:$CPEE_PORT/flow/engine" >> /srv/cpee/flow/cpee.conf
+# new instances start subprocesses with the instantiation service in this container
+sed -i "s|<subprocess>.*</subprocess>|<subprocess>http-post://{127.0.0.1:$CPEE_PORT}/flow/start/url/</subprocess>|" /srv/cpee/flow/resources/properties.init
+# same for the templates; the models they start are also loaded from this container.
+# the instantiation service rejects the empty stream argument of old templates
+find /srv/cpee/cpee-ui/templates -name '*.xml' -exec sed -i -E \
+  -e '/^\s*<stream\/>\s*$/d' \
+  -e "s#https?(-post)?://\{[^/]+\}/flow/start/#http-post://{127.0.0.1:$CPEE_PORT}/flow/start/#g" \
+  -e "s#https?://(localhost/flow/templates|cpee\.org/flow/templates|cpee\.org/hub/server/Templates\.dir)/#http://127.0.0.1:$CPEE_PORT/flow/templates/#g" {} +
 # inside the container the public host is this container (not possible for an ip)
 if [[ ! "$CPEE_HOST" =~ ^[0-9.:]+$ ]] && ! grep -qwF "$CPEE_HOST" /etc/hosts; then
   echo "127.0.0.1 $CPEE_HOST" >> /etc/hosts

@@ -34,6 +34,8 @@ RUN cpee-instantiation new instantiation
 RUN cpee-logging-xes-yaml new log
 RUN cpee-eval-ruby new eval-ruby
 RUN cpee cpui cpee-ui
+# only models, else the .attrs files show up in the list of templates
+RUN rm -f cpee-ui/templates/*.attrs
 RUN cd /var/www;ln -s /srv/cpee/log/logs
 RUN cd /var/www;ln -s /srv/cpee/cpee-ui flow
 RUN cd /var/www;ln -s /srv/cpee/cpee-ui/js_libs js_libs

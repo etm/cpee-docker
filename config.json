@@ -1,7 +1,6 @@
 {
-  "log-url": "http://${CPEE_HOST}:${CPEE_PORT}/logs/",
-  "templates-url": "https://cpee.org/design/server/Templates.dir/?stage=development",
-  "res-url": "https://cpee.org/flow/resources/",
-  "base-url": "http://${CPEE_HOST}:${CPEE_PORT}/flow/engine/",
-  "save-url": "http://${CPEE_HOST}:${CPEE_PORT}/design/server/"
+  "logs-url":"http://${CPEE_HOST}:${CPEE_PORT}/logs/",
+  "templates-url": "templates/",
+  "resources-url":"https://cpee.org/flow/resources/",
+  "base-url": "http://${CPEE_HOST}:${CPEE_PORT}/flow/engine/"
 }
